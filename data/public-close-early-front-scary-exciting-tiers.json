@@ -23,7 +23,8 @@
       "check1": true
     },
     "block01-0": {
-      "check1": true
+      "check1": true,
+      "check2": true
     },
     "tier2b-0": {
       "check1": true
