@@ -36,7 +36,8 @@
       "memo": "written は write（書く）の過去分詞で、ここでは形容詞として「書かれた → 書面の」という意味"
     },
     "tier2a-1": {
-      "check1": true
+      "check1": true,
+      "check2": true
     },
     "tier2b-1": {
       "check1": true,
