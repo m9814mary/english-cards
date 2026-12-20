@@ -24,6 +24,9 @@
     "tier2a-2": {
       "check1": true,
       "memo": "① the low number of registered attendees（登録した参加者の数が少ないこと）\n• ② low registration（登録が少ないこと）"
+    },
+    "tier2b-0": {
+      "memo": "aim to 〜：〜することを目指す。後ろに動詞の原形が来ます（want to 〜 と同じ形）。\n• aims の s は、主語が The investigation（3人称単数）だからです。\n• determine：ここでは「決める」ではなく「特定する・突き止める」の意味です。\n• the cause of 〜：〜の原因。exact（正確な）が cause を説明しています。"
     }
   },
   "globalMemo": "",
