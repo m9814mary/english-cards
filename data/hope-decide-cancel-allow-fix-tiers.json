@@ -17,6 +17,9 @@
     },
     "tier2a-0": {
       "memo": "expect：「そうなるだろう」という見込み。期待のニュアンスが少し入ります。形は expect O to do。\n• predict：データなどの根拠に基づく「予測」。形は predict (that) S will do。\nfix：日程を「決める」。シンプルな言い方です。\n• finalize：話し合いを経て「最終的に確定する」。もう変わらない感じが強く出ます"
+    },
+    "tier2a-1": {
+      "check1": true
     }
   },
   "globalMemo": "",
