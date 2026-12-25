@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Review — hope〜allow（Tier別）</title>
+<style>
+:root {
+  --bg: #F7F5F0; --bg2: #EEEAE2; --surface: #fff; --border: #D8D3C8;
+  --text: #1A1713; --text-sub: #6B6459; --text-muted: #9C9389;
+  --accent: #2D4A3E; --accent-pale: #E8F0EC;
+  --gold: #B8913A; --gold-pale: #F5EDD9;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', Roboto, sans-serif;
+  line-height: 1.8; padding-bottom: 80px;
+}
+h1, h2 { font-family: Georgia, 'Hiragino Mincho ProN', 'Yu Mincho', serif; }
+header.top { background: var(--accent); color: #fff; padding: 26px 20px 20px; position: sticky; top: 0; z-index: 50; }
+header.top h1 { margin: 0 0 4px; font-size: 22px; font-weight: 400; }
+header.top .subtitle { font-size: 13px; opacity: 0.85; margin: 0 0 14px; }
+.controls-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.controls-bar button, .controls-bar select {
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); color: #fff;
+  border-radius: 20px; padding: 7px 14px; font-size: 13px; cursor: pointer;
+}
+.controls-bar button:hover { background: rgba(255,255,255,0.22); }
+.controls-bar button:disabled { opacity: 0.45; cursor: default; }
+.controls-bar button:disabled:hover { background: rgba(255,255,255,0.12); }
+.controls-bar label { font-size: 12px; opacity: 0.85; margin-right: -4px; }
+
+.gh-wrap { max-width: 780px; margin: 16px auto 0; padding: 0 20px; }
+.gh-box { background: #EAF1F7; border: 1px solid #B9CFE0; border-radius: 12px; padding: 12px 16px; }
+.gh-head { display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+.gh-label { font-size: 13px; font-weight: 700; color: #2C5A82; }
+.gh-status { font-size: 11px; color: #6B6459; }
+.gh-body { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+.gh-body.collapsed { display: none; }
+.gh-body label { font-size: 12px; color: var(--text-sub); display: flex; flex-direction: column; gap: 3px; }
+.gh-body input {
+  border: 1px solid #B9CFE0; border-radius: 6px; padding: 7px 9px; font-size: 13px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', Roboto, sans-serif;
+}
+.gh-body button {
+  align-self: flex-start; background: #2C5A82; color: #fff; border: none; border-radius: 16px;
+  padding: 7px 16px; font-size: 13px; cursor: pointer;
+}
+.gh-body button:hover { background: #234968; }
+.gh-note { font-size: 11px; color: var(--text-muted); margin: 2px 0 0; line-height: 1.6; }
+
+.memo-wrap { max-width: 780px; margin: 16px auto 0; padding: 0 20px; }
+.memo-box { background: #FFF9E8; border: 1px solid #E8D9A0; border-radius: 12px; padding: 12px 16px; }
+.memo-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.memo-label { font-size: 13px; font-weight: 700; color: #8a6d1a; }
+.memo-status { font-size: 11px; color: #9C9389; }
+.memo-area {
+  width: 100%; min-height: 140px; border: 1px solid #E8D9A0; border-radius: 8px; padding: 8px 10px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', Roboto, sans-serif;
+  font-size: 14px; color: #1A1713; background: #fff; resize: vertical; box-sizing: border-box;
+}
+.memo-area:focus { outline: 2px solid #E8D9A0; }
+nav.toc { max-width: 780px; margin: 20px auto; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+.toc-item { display: inline-flex; align-items: center; gap: 5px; }
+.toc-link {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 7px 12px;
+  text-decoration: none; color: var(--accent); font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.toc-link:hover { border-color: var(--accent); }
+.toc-play {
+  background: var(--accent-pale); color: var(--accent); border: 1px solid var(--accent);
+  border-radius: 50%; width: 28px; height: 28px; font-size: 12px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; padding: 0; flex-shrink: 0;
+}
+.toc-play:hover { background: var(--accent); color: #fff; }
+.toc-play.is-playing { background: var(--gold); border-color: var(--gold); color: #fff; }
+main { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+.block {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px 22px 8px; margin-bottom: 20px; scroll-margin-top: 150px;
+}
+.block-header { border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 6px; }
+.block-header h2 { margin: 0; font-size: 19px; color: var(--accent); font-weight: 400; }
+.block-title-jp { margin: 4px 0 0; font-size: 12.5px; color: var(--text-sub); }
+.sentence-block { padding: 16px 0; border-bottom: 1px dashed var(--border); scroll-margin-top: 150px; }
+.sentence-block:last-child { border-bottom: none; }
+.sentence-block.is-bookmarked {
+  background: var(--gold-pale); border-radius: 10px; padding: 16px 14px;
+  box-shadow: inset 3px 0 0 var(--gold);
+}
+.sentence-controls { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+.mini-speak, .mini-toggle {
+  background: var(--accent-pale); color: var(--accent); border: 1px solid var(--accent);
+  border-radius: 14px; font-size: 12px; cursor: pointer; padding: 3px 10px;
+}
+.mini-speak { padding: 3px 8px; font-size: 13px; }
+.mini-speak:hover, .mini-toggle:hover { background: var(--accent); color: #fff; }
+.en-line {
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', Roboto, sans-serif;
+  font-style: normal; font-size: 17px; font-weight: 500;
+  line-height: 1.6; color: var(--text); margin: 0 0 4px;
+}
+.en-line.is-hidden { display: none; }
+.jp-line { font-size: 14px; line-height: 1.8; color: var(--text-sub); margin: 0 0 8px; }
+
+.track-row { display: flex; gap: 6px; margin: 0 0 6px; flex-wrap: wrap; }
+.chk-btn {
+  background: #fff; border: 1px solid var(--border); color: var(--text-sub);
+  border-radius: 12px; font-size: 11.5px; cursor: pointer; padding: 4px 10px;
+}
+.chk-btn[data-key="check1"].active { background: #FBEAEA; border-color: #D98C8C; color: #A33333; }
+.chk-btn[data-key="check2"].active { background: var(--accent-pale); border-color: var(--accent); color: var(--accent); }
+.bm-btn {
+  background: #fff; border: 1px solid var(--border); color: var(--text-sub);
+  border-radius: 12px; font-size: 11.5px; cursor: pointer; padding: 4px 10px;
+}
+.bm-btn.active { background: var(--gold-pale); border-color: var(--gold); color: #8a6d1a; font-weight: 700; }
+.sent-memo {
+  width: 100%; min-height: 114px; border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 9px; font-size: 12.5px; color: var(--text); background: #FAFAF7;
+  resize: vertical; box-sizing: border-box; margin-bottom: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Yu Gothic', Roboto, sans-serif;
+}
+.sent-memo:focus { outline: 1px solid var(--accent); }
+
+.used-box { background: var(--accent-pale); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.used-item { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(45,74,62,0.12); }
+.used-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.u-phrase-line { margin: 0 0 2px; }
+.u-phrase { color: var(--accent); font-weight: 700; font-size: 13px; }
+.u-speak-btn {
+  background: none; border: none; cursor: pointer; font-size: 12px;
+  padding: 0 2px; line-height: 1; vertical-align: middle; opacity: 0.75;
+}
+.u-speak-btn:hover { opacity: 1; }
+.u-head { color: var(--text-muted); font-size: 11px; }
+.u-meaning { margin: 0 0 2px; font-size: 12.5px; color: var(--text); }
+.u-nuance { margin: 0; font-size: 12px; color: var(--text-sub); }
+.vocab-box { background: var(--gold-pale); border-radius: 8px; padding: 8px 12px; }
+.vocab-label { display: block; font-size: 11px; color: var(--gold); font-weight: 700; margin-bottom: 4px; }
+.vocab-chip { font-size: 12px; color: var(--text-sub); margin-right: 12px; display: inline-block; margin-bottom: 3px; }
+.vocab-chip strong { color: var(--text); }
+.vocab-chip em { font-style: normal; color: var(--text-muted); }
+.v-level { color: var(--gold); font-weight: 600; }
+footer.page-footer { max-width: 780px; margin: 10px auto 40px; padding: 0 20px; font-size: 12px; color: var(--text-muted); text-align: center; }
+@media (max-width: 640px) {
+  header.top { padding: 18px 14px 14px; }
+  .en-line { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <h1>English Review — hope〜allow（Tier別）</h1>
+  <p class="subtitle">全10文（Block01＋Tier2a・2b）／使用表現22個／語彙注釈29個／Tier2bは文の音声なし（使用表現ごとの🔊は全体に有効）</p>
+  <div class="controls-bar">
+    <button id="global-en-toggle" onclick="toggleAllEN()">全て英文を隠す</button>
+    <button id="jump-last-position" onclick="jumpToLastPosition()" disabled>📍 しおり未設定</button>
+    <label for="speed">速度</label>
+    <select id="speed" onchange="setSpeed(this.value)">
+      <option value="0.5">とても遅め 0.5×</option>
+      <option value="0.7">遅め 0.7×</option>
+      <option value="1.0" selected>普通 1.0×</option>
+    </select>
+  </div>
+</header>
+
+<div class="gh-wrap">
+  <div class="gh-box">
+    <div class="gh-head" onclick="ghToggleSettings()">
+      <span class="gh-label">🔗 GitHub同期設定</span>
+      <span class="gh-status" id="gh-status">未接続</span>
+    </div>
+    <div class="gh-body" id="gh-body">
+      <label>Personal Access Token（このリポジトリの Contents: Read and write 権限だけを与えたfine-grainedトークンを推奨）
+        <input type="password" id="gh-token-input" placeholder="github_pat_...">
+      </label>
+      <label>リポジトリ（owner/repo）
+        <input type="text" id="gh-repo-input" value="m9814mary/english-cards">
+      </label>
+      <label>保存先ファイルパス
+        <input type="text" id="gh-path-input" value="data/hope-fix-decide-cancel-allow-tiers.json">
+      </label>
+      <button onclick="ghSaveSettingsAndSync()">保存して同期</button>
+      <p class="gh-note">トークンはこの端末のブラウザ内にのみ保存され、api.github.com への通信以外には送信されません。一度入力すれば、この端末で開く他のEnglish Reviewページでも自動で使われます（保存先ファイルパスはページごとに別々なので、データが混ざる心配はありません）。他の端末で開いた時は、その端末でもう一度だけトークンを入力してください。</p>
+    </div>
+  </div>
+</div>
+
+<div class="memo-wrap">
+  <div class="memo-box">
+    <div class="memo-head">
+      <span class="memo-label">📝 全体メモ</span>
+      <span class="memo-status" id="memo-status"></span>
+    </div>
+    <textarea id="memo-area" class="memo-area" placeholder="ページ全体についてのメモ（GitHub同期に含まれます）"></textarea>
+  </div>
+</div>
+
+<nav class="toc">
+<div class="toc-item"><a href="#nav-block01-0" class="toc-link">01 Block 01</a><button class="toc-play" data-nav-id="nav-block01-0" onclick="playFromSentence('block01', 0, 'nav-block01-0')" aria-label="play from here">▶️</button></div><div class="toc-item"><a href="#nav-block01-1" class="toc-link">02 Block 01</a><button class="toc-play" data-nav-id="nav-block01-1" onclick="playFromSentence('block01', 1, 'nav-block01-1')" aria-label="play from here">▶️</button></div><div class="toc-item"><a href="#nav-block01-2" class="toc-link">03 Block 01</a><button class="toc-play" data-nav-id="nav-block01-2" onclick="playFromSentence('block01', 2, 'nav-block01-2')" aria-label="play from here">▶️</button></div><div class="toc-item"><a href="#nav-block01-3" class="toc-link">04 Block 01</a><button class="toc-play" data-nav-id="nav-block01-3" onclick="playFromSentence('block01', 3, 'nav-block01-3')" aria-label="play from here">▶️</button></div><div class="toc-item"><a href="#nav-block01-4" class="toc-link">05 Block 01</a><button class="toc-play" data-nav-id="nav-block01-4" onclick="playFromSentence('block01', 4, 'nav-block01-4')" aria-label="play from here">▶️</button></div><div class="toc-item"><a href="#nav-tier2a-0" class="toc-link">06 Tier 2a</a><button class="toc-play" data-nav-id="nav-tier2a-0" onclick="playFromSentence('tier2a', 0, 'nav-tier2a-0')" aria-label="play from here">▶️</button></div><div class="toc-item"><a href="#nav-tier2a-1" class="toc-link">07 Tier 2a</a><button class="toc-play" data-nav-id="nav-tier2a-1" onclick="playFromSentence('tier2a', 1, 'nav-tier2a-1')" aria-label="play from here">▶️</button></div><div class="toc-item"><a href="#nav-tier2b-0" class="toc-link">08 Tier 2b</a><button class="toc-play" data-nav-id="nav-tier2b-0" onclick="playFromSentence('tier2b', 0, 'nav-tier2b-0')" aria-label="play from here">▶️</button></div><div class="toc-item"><a href="#nav-tier2b-1" class="toc-link">09 Tier 2b</a><button class="toc-play" data-nav-id="nav-tier2b-1" onclick="playFromSentence('tier2b', 1, 'nav-tier2b-1')" aria-label="play from here">▶️</button></div><div class="toc-item"><a href="#nav-tier2b-2" class="toc-link">10 Tier 2b</a><button class="toc-play" data-nav-id="nav-tier2b-2" onclick="playFromSentence('tier2b', 2, 'nav-tier2b-2')" aria-label="play from here">▶️</button></div>
+</nav>
+
+<main>
+
+    <section class="block" id="block-block01">
+      <div class="block-header">
+        <h2>Block 01</h2>
+        <p class="block-title-jp">5文</p>
+      </div>
+      <div class="passage" id="passage-block01">
+      <div class="sentence-block" data-sid="block01-0" id="nav-block01-0">
+        <div class="sentence-controls">
+          <button class="mini-speak" onclick="speakOne('block01-0')" aria-label="play">🔊</button>
+          <button class="mini-toggle" onclick="toggleOne('block01-0')" id="toggle-block01-0">隠す</button>
+        </div>
+        <p class="en-line" id="en-block01-0">I hope to finish my report early today. My bike is broken, so I need to fix it this weekend. I decided to take a short trip next month.</p>
+        <p class="jp-line">今日は早めにレポートを終えたいと思っている。自転車が壊れているので、今週末に直さないといけない。来月、短い旅行に行くことに決めた。</p>
+        <div class="track-row">
+          <button class="chk-btn" data-key="check1" onclick="toggleCheck('block01-0','check1')">🔴 苦手</button>
+          <button class="chk-btn" data-key="check2" onclick="toggleCheck('block01-0','check2')">🔁 復習したい</button>
+          <button class="bm-btn" data-sid="block01-0" onclick="toggleBookmark('block01-0')">🔖 しおり</button>
+        </div>
+        <textarea class="sent-memo" placeholder="この文についてのメモ" oninput="updateSentMemo('block01-0', this.value)"></textarea>
+        <div class="used-box"><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">hope to + 動詞</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-0-0')" aria-label="play phrase">🔊</button> <span class="u-head">［hope］</span></p><span class="u-speak-text" id="up-block01-0-0" hidden>hope to finish my report</span><p class="u-meaning">意味：〜することを望む</p><p class="u-nuance">ニュアンス：自分の行動についての願望を表す最頻出構文</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">fix + O(修理)</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-0-1')" aria-label="play phrase">🔊</button> <span class="u-head">［fix］</span></p><span class="u-speak-text" id="up-block01-0-1" hidden>fix it</span><p class="u-meaning">意味：〜を直す</p><p class="u-nuance">ニュアンス：repairの類語、日常会話で最頻出の修理表現</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">decide to + 動詞</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-0-2')" aria-label="play phrase">🔊</button> <span class="u-head">［decide］</span></p><span class="u-speak-text" id="up-block01-0-2" hidden>decided to take a short trip</span><p class="u-meaning">意味：〜することに決める</p><p class="u-nuance">ニュアンス：最も基本的で頻出する構文</p></div></div>
+        
+      </div>
+      <div class="sentence-block" data-sid="block01-1" id="nav-block01-1">
+        <div class="sentence-controls">
+          <button class="mini-speak" onclick="speakOne('block01-1')" aria-label="play">🔊</button>
+          <button class="mini-toggle" onclick="toggleOne('block01-1')" id="toggle-block01-1">隠す</button>
+        </div>
+        <p class="en-line" id="en-block01-1">I need to cancel my dentist appointment tomorrow. My parents allowed me to stay out late on weekends. I hope that the weather will be nice this weekend.</p>
+        <p class="jp-line">明日の歯医者の予約をキャンセルしないといけない。両親は、週末は遅くまで外出することを許してくれた。今週末は天気が良いといいなと思う。</p>
+        <div class="track-row">
+          <button class="chk-btn" data-key="check1" onclick="toggleCheck('block01-1','check1')">🔴 苦手</button>
+          <button class="chk-btn" data-key="check2" onclick="toggleCheck('block01-1','check2')">🔁 復習したい</button>
+          <button class="bm-btn" data-sid="block01-1" onclick="toggleBookmark('block01-1')">🔖 しおり</button>
+        </div>
+        <textarea class="sent-memo" placeholder="この文についてのメモ" oninput="updateSentMemo('block01-1', this.value)"></textarea>
+        <div class="used-box"><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">cancel + O</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-1-0')" aria-label="play phrase">🔊</button> <span class="u-head">［cancel］</span></p><span class="u-speak-text" id="up-block01-1-0" hidden>cancel my dentist appointment</span><p class="u-meaning">意味：〜を取り消す・中止する</p><p class="u-nuance">ニュアンス：最も基本的な他動詞用法</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">allow + 人 + to do</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-1-1')" aria-label="play phrase">🔊</button> <span class="u-head">［allow］</span></p><span class="u-speak-text" id="up-block01-1-1" hidden>allowed me to stay out late</span><p class="u-meaning">意味：人が〜するのを許す</p><p class="u-nuance">ニュアンス：最も基本的で頻出する構文</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">hope that ~</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-1-2')" aria-label="play phrase">🔊</button> <span class="u-head">［hope］</span></p><span class="u-speak-text" id="up-block01-1-2" hidden>hope that the weather will be nice</span><p class="u-meaning">意味：〜ということを願う</p><p class="u-nuance">ニュアンス：that節で願いの内容を続ける頻出構文</p></div></div>
+        <div class="vocab-box"><span class="vocab-label">語彙注釈（準2級以上）</span><span class="vocab-chip"><strong>dentist</strong> <em>(名詞)</em> 歯医者 <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>appointment</strong> <em>(名詞)</em> 予約・約束 <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>stay out</strong> <em>(熟語)</em> 外出している・帰宅しないでいる <span class="v-level">準2級</span></span></div>
+      </div>
+      <div class="sentence-block" data-sid="block01-2" id="nav-block01-2">
+        <div class="sentence-controls">
+          <button class="mini-speak" onclick="speakOne('block01-2')" aria-label="play">🔊</button>
+          <button class="mini-toggle" onclick="toggleOne('block01-2')" id="toggle-block01-2">隠す</button>
+        </div>
+        <p class="en-line" id="en-block01-2">I fixed a small mirror to the wall with strong tape. I decided that I would start jogging every morning. Unfortunately, the outdoor concert was cancelled because of rain.</p>
+        <p class="jp-line">強力なテープで、小さな鏡を壁に固定した。毎朝ジョギングを始めることに決めた。残念ながら、雨のため屋外コンサートは中止になった。</p>
+        <div class="track-row">
+          <button class="chk-btn" data-key="check1" onclick="toggleCheck('block01-2','check1')">🔴 苦手</button>
+          <button class="chk-btn" data-key="check2" onclick="toggleCheck('block01-2','check2')">🔁 復習したい</button>
+          <button class="bm-btn" data-sid="block01-2" onclick="toggleBookmark('block01-2')">🔖 しおり</button>
+        </div>
+        <textarea class="sent-memo" placeholder="この文についてのメモ" oninput="updateSentMemo('block01-2', this.value)"></textarea>
+        <div class="used-box"><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">fix + O(固定する)</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-2-0')" aria-label="play phrase">🔊</button> <span class="u-head">［fix］</span></p><span class="u-speak-text" id="up-block01-2-0" hidden>fixed a small mirror</span><p class="u-meaning">意味：〜を固定する</p><p class="u-nuance">ニュアンス：物理的に動かないよう取り付けることを表す用法</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">decide that ~</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-2-1')" aria-label="play phrase">🔊</button> <span class="u-head">［decide］</span></p><span class="u-speak-text" id="up-block01-2-1" hidden>decided that I would start jogging</span><p class="u-meaning">意味：〜ということに決める</p><p class="u-nuance">ニュアンス：that節で決定内容を続ける構文</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">be cancelled(受動態)</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-2-2')" aria-label="play phrase">🔊</button> <span class="u-head">［cancel］</span></p><span class="u-speak-text" id="up-block01-2-2" hidden>was cancelled</span><p class="u-meaning">意味：中止になる</p><p class="u-nuance">ニュアンス：イベント・予定が中止されることを表す頻出用法</p></div></div>
+        <div class="vocab-box"><span class="vocab-label">語彙注釈（準2級以上）</span><span class="vocab-chip"><strong>unfortunately</strong> <em>(副詞)</em> 残念ながら <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>outdoor</strong> <em>(形容詞)</em> 屋外の・野外の <span class="v-level">準2級</span></span></div>
+      </div>
+      <div class="sentence-block" data-sid="block01-3" id="nav-block01-3">
+        <div class="sentence-controls">
+          <button class="mini-speak" onclick="speakOne('block01-3')" aria-label="play">🔊</button>
+          <button class="mini-toggle" onclick="toggleOne('block01-3')" id="toggle-block01-3">隠す</button>
+        </div>
+        <p class="en-line" id="en-block01-3">My boss is allowed to work from home twice a week now. &quot;Will it be sunny tomorrow?&quot; &quot;I hope so.&quot; I finally got my laptop fixed after it broke last week.</p>
+        <p class="jp-line">上司は今、週に2回在宅勤務することが認められている。「明日は晴れるかな？」「そうだといいね」先週壊れたノートパソコンを、ついに直してもらった。</p>
+        <div class="track-row">
+          <button class="chk-btn" data-key="check1" onclick="toggleCheck('block01-3','check1')">🔴 苦手</button>
+          <button class="chk-btn" data-key="check2" onclick="toggleCheck('block01-3','check2')">🔁 復習したい</button>
+          <button class="bm-btn" data-sid="block01-3" onclick="toggleBookmark('block01-3')">🔖 しおり</button>
+        </div>
+        <textarea class="sent-memo" placeholder="この文についてのメモ" oninput="updateSentMemo('block01-3', this.value)"></textarea>
+        <div class="used-box"><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">be allowed to do</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-3-0')" aria-label="play phrase">🔊</button> <span class="u-head">［allow］</span></p><span class="u-speak-text" id="up-block01-3-0" hidden>is allowed to work from home</span><p class="u-meaning">意味：〜することが許されている</p><p class="u-nuance">ニュアンス：受動態、許可されている状態を表す頻出構文</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">I hope so / I hope not</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-3-1')" aria-label="play phrase">🔊</button> <span class="u-head">［hope］</span></p><span class="u-speak-text" id="up-block01-3-1" hidden>I hope so</span><p class="u-meaning">意味：そうだといいね／そうでないといいね</p><p class="u-nuance">ニュアンス：相手の発言を受けて短く返す会話の定番表現</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">get something fixed</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-3-2')" aria-label="play phrase">🔊</button> <span class="u-head">［fix］</span></p><span class="u-speak-text" id="up-block01-3-2" hidden>got my laptop fixed</span><p class="u-meaning">意味：（人に）何かを直してもらう</p><p class="u-nuance">ニュアンス：自分で直すのではなく依頼する定番表現</p></div></div>
+        <div class="vocab-box"><span class="vocab-label">語彙注釈（準2級以上）</span><span class="vocab-chip"><strong>work from home</strong> <em>(熟語)</em> 在宅勤務する <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>laptop</strong> <em>(名詞)</em> ノートパソコン <span class="v-level">準2級</span></span></div>
+      </div>
+      <div class="sentence-block" data-sid="block01-4" id="nav-block01-4">
+        <div class="sentence-controls">
+          <button class="mini-speak" onclick="speakOne('block01-4')" aria-label="play">🔊</button>
+          <button class="mini-toggle" onclick="toggleOne('block01-4')" id="toggle-block01-4">隠す</button>
+        </div>
+        <p class="en-line" id="en-block01-4">I still haven&#x27;t decided on a restaurant for my birthday dinner. The rain might ruin our plans, but I&#x27;ll just hope for the best. We need to fix this problem before the deadline.</p>
+        <p class="jp-line">誕生日ディナーのレストランを、まだ決めていない。雨で計画が台無しになるかもしれないが、うまくいくことを願うしかない。締め切りまでに、この問題を解決しないといけない。</p>
+        <div class="track-row">
+          <button class="chk-btn" data-key="check1" onclick="toggleCheck('block01-4','check1')">🔴 苦手</button>
+          <button class="chk-btn" data-key="check2" onclick="toggleCheck('block01-4','check2')">🔁 復習したい</button>
+          <button class="bm-btn" data-sid="block01-4" onclick="toggleBookmark('block01-4')">🔖 しおり</button>
+        </div>
+        <textarea class="sent-memo" placeholder="この文についてのメモ" oninput="updateSentMemo('block01-4', this.value)"></textarea>
+        <div class="used-box"><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">decide on/upon ~</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-4-0')" aria-label="play phrase">🔊</button> <span class="u-head">［decide］</span></p><span class="u-speak-text" id="up-block01-4-0" hidden>haven&#x27;t decided on a restaurant</span><p class="u-meaning">意味：〜に決める</p><p class="u-nuance">ニュアンス：複数の選択肢の中から一つを選ぶ際の頻出構文</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">hope for the best</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-4-1')" aria-label="play phrase">🔊</button> <span class="u-head">［hope］</span></p><span class="u-speak-text" id="up-block01-4-1" hidden>hope for the best</span><p class="u-meaning">意味：良い結果を期待する</p><p class="u-nuance">ニュアンス：不確実な状況で前向きに構えることを表す定番表現</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">fix a problem</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-block01-4-2')" aria-label="play phrase">🔊</button> <span class="u-head">［fix］</span></p><span class="u-speak-text" id="up-block01-4-2" hidden>fix this problem</span><p class="u-meaning">意味：問題を解決する</p><p class="u-nuance">ニュアンス：比喩的に「不具合・課題を解消する」ことを表す</p></div></div>
+        <div class="vocab-box"><span class="vocab-label">語彙注釈（準2級以上）</span><span class="vocab-chip"><strong>ruin</strong> <em>(動詞)</em> 〜を台無しにする <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>deadline</strong> <em>(名詞)</em> 締め切り <span class="v-level">準2級</span></span></div>
+      </div>
+      </div>
+    </section>
+    <section class="block" id="block-tier2a">
+      <div class="block-header">
+        <h2>Tier 2a</h2>
+        <p class="block-title-jp">2文</p>
+      </div>
+      <div class="passage" id="passage-tier2a">
+      <div class="sentence-block" data-sid="tier2a-0" id="nav-tier2a-0">
+        <div class="sentence-controls">
+          <button class="mini-speak" onclick="speakOne('tier2a-0')" aria-label="play">🔊</button>
+          <button class="mini-toggle" onclick="toggleOne('tier2a-0')" id="toggle-tier2a-0">隠す</button>
+        </div>
+        <p class="en-line" id="en-tier2a-0">The committee still needs to decide whether to approve the new policy. The sudden cancellation of the flight caused confusion among passengers. The manager will fix a date for the next meeting.</p>
+        <p class="jp-line">委員会は、新しい方針を承認するかどうかをまだ決めなければなりません。その便が突然キャンセルされ、乗客の間に混乱が広がりました。マネージャーが、次の会議の日程を決める予定です。</p>
+        <div class="track-row">
+          <button class="chk-btn" data-key="check1" onclick="toggleCheck('tier2a-0','check1')">🔴 苦手</button>
+          <button class="chk-btn" data-key="check2" onclick="toggleCheck('tier2a-0','check2')">🔁 復習したい</button>
+          <button class="bm-btn" data-sid="tier2a-0" onclick="toggleBookmark('tier2a-0')">🔖 しおり</button>
+        </div>
+        <textarea class="sent-memo" placeholder="この文についてのメモ" oninput="updateSentMemo('tier2a-0', this.value)"></textarea>
+        <div class="used-box"><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">decide whether/what ~</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-tier2a-0-0')" aria-label="play phrase">🔊</button> <span class="u-head">［decide］</span></p><span class="u-speak-text" id="up-tier2a-0-0" hidden>decide whether to approve</span><p class="u-meaning">意味：〜かどうか／何を決める</p><p class="u-nuance">ニュアンス：疑問詞節を続ける構文</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">cancellation(名詞)</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-tier2a-0-1')" aria-label="play phrase">🔊</button> <span class="u-head">［cancel］</span></p><span class="u-speak-text" id="up-tier2a-0-1" hidden>cancellation of the flight</span><p class="u-meaning">意味：キャンセル・中止</p><p class="u-nuance">ニュアンス：予約・便の取り消しなどを表す基本語</p></div><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">fix + O(日時・場所)</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-tier2a-0-2')" aria-label="play phrase">🔊</button> <span class="u-head">［fix］</span></p><span class="u-speak-text" id="up-tier2a-0-2" hidden>fix a date</span><p class="u-meaning">意味：〜を決める・確定する</p><p class="u-nuance">ニュアンス：日程や場所を正式に決定することを表す構文</p></div></div>
+        <div class="vocab-box"><span class="vocab-label">語彙注釈（準2級以上）</span><span class="vocab-chip"><strong>committee</strong> <em>(名詞)</em> 委員会 <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>approve</strong> <em>(動詞)</em> 〜を承認する <span class="v-level">2級</span></span><span class="vocab-chip"><strong>policy</strong> <em>(名詞)</em> 方針・政策 <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>sudden</strong> <em>(形容詞)</em> 突然の <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>confusion</strong> <em>(名詞)</em> 混乱 <span class="v-level">2級</span></span><span class="vocab-chip"><strong>passenger</strong> <em>(名詞)</em> 乗客 <span class="v-level">準2級</span></span></div>
+      </div>
+      <div class="sentence-block" data-sid="tier2a-1" id="nav-tier2a-1">
+        <div class="sentence-controls">
+          <button class="mini-speak" onclick="speakOne('tier2a-1')" aria-label="play">🔊</button>
+          <button class="mini-toggle" onclick="toggleOne('tier2a-1')" id="toggle-tier2a-1">隠す</button>
+        </div>
+        <p class="en-line" id="en-tier2a-1">After reviewing the proposal, the board decided against the merger.</p>
+        <p class="jp-line">提案を検討した結果、取締役会はその合併を見送ることに決めました。</p>
+        <div class="track-row">
+          <button class="chk-btn" data-key="check1" onclick="toggleCheck('tier2a-1','check1')">🔴 苦手</button>
+          <button class="chk-btn" data-key="check2" onclick="toggleCheck('tier2a-1','check2')">🔁 復習したい</button>
+          <button class="bm-btn" data-sid="tier2a-1" onclick="toggleBookmark('tier2a-1')">🔖 しおり</button>
+        </div>
+        <textarea class="sent-memo" placeholder="この文についてのメモ" oninput="updateSentMemo('tier2a-1', this.value)"></textarea>
+        <div class="used-box"><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">decide against ~</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-tier2a-1-0')" aria-label="play phrase">🔊</button> <span class="u-head">［decide］</span></p><span class="u-speak-text" id="up-tier2a-1-0" hidden>decided against the merger</span><p class="u-meaning">意味：〜しないことに決める</p><p class="u-nuance">ニュアンス：否定的な決定を表す頻出表現</p></div></div>
+        <div class="vocab-box"><span class="vocab-label">語彙注釈（準2級以上）</span><span class="vocab-chip"><strong>review</strong> <em>(動詞)</em> 〜を検討する・見直す <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>proposal</strong> <em>(名詞)</em> 提案 <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>board</strong> <em>(名詞)</em> 取締役会 <span class="v-level">2級</span></span><span class="vocab-chip"><strong>merger</strong> <em>(名詞)</em> 合併 <span class="v-level">準1級</span></span></div>
+      </div>
+      </div>
+    </section>
+    <section class="block" id="block-tier2b">
+      <div class="block-header">
+        <h2>Tier 2b</h2>
+        <p class="block-title-jp">3文</p>
+      </div>
+      <div class="passage" id="passage-tier2b">
+      <div class="sentence-block" data-sid="tier2b-0" id="nav-tier2b-0">
+        <div class="sentence-controls">
+          <button class="mini-toggle" onclick="toggleOne('tier2b-0')" id="toggle-tier2b-0">隠す</button>
+        </div>
+        <p class="en-line" id="en-tier2b-0">The extra cost of shipping cancelled out the discount on the product.</p>
+        <p class="jp-line">追加の送料によって、その商品の割引分が帳消しになった。</p>
+        <div class="track-row">
+          <button class="chk-btn" data-key="check1" onclick="toggleCheck('tier2b-0','check1')">🔴 苦手</button>
+          <button class="chk-btn" data-key="check2" onclick="toggleCheck('tier2b-0','check2')">🔁 復習したい</button>
+          <button class="bm-btn" data-sid="tier2b-0" onclick="toggleBookmark('tier2b-0')">🔖 しおり</button>
+        </div>
+        <textarea class="sent-memo" placeholder="この文についてのメモ" oninput="updateSentMemo('tier2b-0', this.value)"></textarea>
+        <div class="used-box"><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">cancel out ~</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-tier2b-0-0')" aria-label="play phrase">🔊</button> <span class="u-head">［cancel］</span></p><span class="u-speak-text" id="up-tier2b-0-0" hidden>cancelled out the discount</span><p class="u-meaning">意味：〜を相殺する・打ち消す</p><p class="u-nuance">ニュアンス：二つの効果が互いに打ち消し合うことを表す比喩的用法</p></div></div>
+        <div class="vocab-box"><span class="vocab-label">語彙注釈（準2級以上）</span><span class="vocab-chip"><strong>extra</strong> <em>(形容詞)</em> 追加の <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>shipping</strong> <em>(名詞)</em> 配送・送料 <span class="v-level">2級</span></span><span class="vocab-chip"><strong>discount</strong> <em>(名詞)</em> 割引 <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>product</strong> <em>(名詞)</em> 製品・商品 <span class="v-level">準2級</span></span></div>
+      </div>
+      <div class="sentence-block" data-sid="tier2b-1" id="nav-tier2b-1">
+        <div class="sentence-controls">
+          <button class="mini-toggle" onclick="toggleOne('tier2b-1')" id="toggle-tier2b-1">隠す</button>
+        </div>
+        <p class="en-line" id="en-tier2b-1">The schedule should allow for unexpected delays.</p>
+        <p class="jp-line">そのスケジュールは、予期しない遅れを考慮に入れておくべきだ。</p>
+        <div class="track-row">
+          <button class="chk-btn" data-key="check1" onclick="toggleCheck('tier2b-1','check1')">🔴 苦手</button>
+          <button class="chk-btn" data-key="check2" onclick="toggleCheck('tier2b-1','check2')">🔁 復習したい</button>
+          <button class="bm-btn" data-sid="tier2b-1" onclick="toggleBookmark('tier2b-1')">🔖 しおり</button>
+        </div>
+        <textarea class="sent-memo" placeholder="この文についてのメモ" oninput="updateSentMemo('tier2b-1', this.value)"></textarea>
+        <div class="used-box"><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">allow for ~</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-tier2b-1-0')" aria-label="play phrase">🔊</button> <span class="u-head">［allow］</span></p><span class="u-speak-text" id="up-tier2b-1-0" hidden>allow for unexpected delays</span><p class="u-meaning">意味：〜を考慮に入れる・見込んでおく</p><p class="u-nuance">ニュアンス：計画・計算の際に余裕を持たせることを表す構文</p></div></div>
+        <div class="vocab-box"><span class="vocab-label">語彙注釈（準2級以上）</span><span class="vocab-chip"><strong>schedule</strong> <em>(名詞)</em> 予定・スケジュール <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>unexpected</strong> <em>(形容詞)</em> 予期しない <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>delay</strong> <em>(名詞)</em> 遅れ・遅延 <span class="v-level">準2級</span></span></div>
+      </div>
+      <div class="sentence-block" data-sid="tier2b-2" id="nav-tier2b-2">
+        <div class="sentence-controls">
+          <button class="mini-toggle" onclick="toggleOne('tier2b-2')" id="toggle-tier2b-2">隠す</button>
+        </div>
+        <p class="en-line" id="en-tier2b-2">The company allows access to the server room only to authorized staff.</p>
+        <p class="jp-line">その会社は、権限を持つスタッフにのみサーバールームへの立ち入りを認めている。</p>
+        <div class="track-row">
+          <button class="chk-btn" data-key="check1" onclick="toggleCheck('tier2b-2','check1')">🔴 苦手</button>
+          <button class="chk-btn" data-key="check2" onclick="toggleCheck('tier2b-2','check2')">🔁 復習したい</button>
+          <button class="bm-btn" data-sid="tier2b-2" onclick="toggleBookmark('tier2b-2')">🔖 しおり</button>
+        </div>
+        <textarea class="sent-memo" placeholder="この文についてのメモ" oninput="updateSentMemo('tier2b-2', this.value)"></textarea>
+        <div class="used-box"><div class="used-item"><p class="u-phrase-line"><span class="u-phrase">allow access to ~</span> <button class="u-speak-btn" onclick="speakPhraseElement('up-tier2b-2-0')" aria-label="play phrase">🔊</button> <span class="u-head">［allow］</span></p><span class="u-speak-text" id="up-tier2b-2-0" hidden>allows access to the server room</span><p class="u-meaning">意味：〜へのアクセスを許可する</p><p class="u-nuance">ニュアンス：施設・情報・システムなどの利用を正式に認める書き言葉の表現</p></div></div>
+        <div class="vocab-box"><span class="vocab-label">語彙注釈（準2級以上）</span><span class="vocab-chip"><strong>authorized</strong> <em>(形容詞)</em> 権限のある・認可された <span class="v-level">準1級</span></span><span class="vocab-chip"><strong>staff</strong> <em>(名詞)</em> 職員・スタッフ <span class="v-level">準2級</span></span><span class="vocab-chip"><strong>server</strong> <em>(名詞)</em> サーバー <span class="v-level">2級</span></span></div>
+      </div>
+      </div>
+    </section>
+</main>
+
+<footer class="page-footer">
+  hope・fix・decide・cancel・allow 全22表現収録／Tier2bは音声再生ボタンなし（隠す/見るは通常通り）／各使用表現にも🔊ボタン付き（英語のみ再生）／チェック・メモはGitHub経由で端末をまたいで同期されます
+</footer>
+
+<script>
+let speedRate = 1.0;
+let chosenVoice = null;
+function pickVoice() {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return;
+  chosenVoice = voices.find(v => v.name === 'Samantha')
+    || voices.find(v => v.name.includes('Google US English'))
+    || voices.find(v => v.lang === 'en-US')
+    || voices[0];
+}
+window.speechSynthesis.onvoiceschanged = pickVoice;
+pickVoice();
+function speakText(text) {
+  if (!text) return;
+  invalidateSectionPlayback();
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = speedRate;
+  if (chosenVoice) u.voice = chosenVoice;
+  window.speechSynthesis.speak(u);
+}
+function speakOne(sid) {
+  const el = document.getElementById('en-' + sid);
+  if (el) speakText(el.textContent);
+}
+function speakPhraseElement(elId) {
+  const el = document.getElementById(elId);
+  if (el) speakText(el.textContent);
+}
+function toggleOne(sid) {
+  const el = document.getElementById('en-' + sid);
+  const btn = document.getElementById('toggle-' + sid);
+  el.classList.toggle('is-hidden');
+  btn.textContent = el.classList.contains('is-hidden') ? '見る' : '隠す';
+}
+function setSpeed(v) { speedRate = parseFloat(v); }
+let allENHidden = false;
+function toggleAllEN() {
+  allENHidden = !allENHidden;
+  document.querySelectorAll('.en-line').forEach(el => {
+    if (allENHidden) { el.classList.add('is-hidden'); } else { el.classList.remove('is-hidden'); }
+  });
+  document.querySelectorAll('[id^="toggle-"]').forEach(btn => {
+    btn.textContent = allENHidden ? '見る' : '隠す';
+  });
+  document.getElementById('global-en-toggle').textContent = allENHidden ? '全て英文を見る' : '全て英文を隠す';
+}
+
+// ==================================================================
+// Sentence-anchored auto-play: each TOC entry now points at one
+// specific sentence (not a whole section). Its ▶️ button starts
+// reading from THAT sentence and continues through the rest of the
+// same section, by chaining on the SpeechSynthesisUtterance "onend"
+// event (rather than firing all speak() calls at once, which would
+// just queue natively but prevent us from tracking/stopping the
+// sequence). A token counter lets us cleanly invalidate an in-flight
+// sequence whenever the user starts another one, clicks a single
+// sentence/phrase speak button, or presses the same button again to
+// stop.
+let sectionPlayToken = 0;
+let currentPlayingNavId = null;
+
+function setSectionPlayingUI(navId, isPlaying) {
+  document.querySelectorAll('.toc-play').forEach(function (btn) {
+    const nid = btn.getAttribute('data-nav-id');
+    const active = isPlaying && nid === navId;
+    btn.classList.toggle('is-playing', active);
+    btn.textContent = active ? '⏸' : '▶️';
+  });
+}
+
+function invalidateSectionPlayback() {
+  if (currentPlayingNavId !== null) {
+    sectionPlayToken++;
+    currentPlayingNavId = null;
+    setSectionPlayingUI(null, false);
+  }
+}
+
+function stopSectionPlayback() {
+  sectionPlayToken++;
+  currentPlayingNavId = null;
+  window.speechSynthesis.cancel();
+  setSectionPlayingUI(null, false);
+}
+
+function playFromSentence(blockId, startIdx, navId) {
+  if (currentPlayingNavId === navId) {
+    stopSectionPlayback();
+    return;
+  }
+  const myToken = ++sectionPlayToken;
+  currentPlayingNavId = navId;
+  window.speechSynthesis.cancel();
+  const lines = Array.from(document.querySelectorAll('#passage-' + blockId + ' .en-line')).slice(startIdx);
+  setSectionPlayingUI(navId, true);
+  function playNext(idx) {
+    if (myToken !== sectionPlayToken) return;
+    if (idx >= lines.length) {
+      currentPlayingNavId = null;
+      setSectionPlayingUI(null, false);
+      return;
+    }
+    const text = lines[idx].textContent;
+    const u = new SpeechSynthesisUtterance(text);
+    u.rate = speedRate;
+    if (chosenVoice) u.voice = chosenVoice;
+    u.onend = function () { playNext(idx + 1); };
+    u.onerror = function () {
+      if (myToken === sectionPlayToken) {
+        currentPlayingNavId = null;
+        setSectionPlayingUI(null, false);
+      }
+    };
+    window.speechSynthesis.speak(u);
+  }
+  playNext(0);
+}
+
+// ==================================================================
+// GitHub-backed cross-device sync for checkmarks / per-sentence memo /
+// the global memo box / the single "last position" bookmark. Token
+// and repo are shared across every vocab page on this device (one
+// login covers them all, via a shared localStorage key). The JSON
+// file PATH is intentionally NOT part of that shared object -- each
+// page always uses its own GH_DEFAULT_PATH, so opening a different
+// vocab page can never accidentally point at (and overwrite) another
+// page's data file. The token is kept ONLY in this device's
+// localStorage and is sent only directly to api.github.com.
+const GH_STORAGE_KEY = 'ecte_gh_settings__shared';
+const GH_DEFAULT_REPO = 'm9814mary/english-cards';
+const GH_DEFAULT_PATH = 'data/hope-fix-decide-cancel-allow-tiers.json';
+
+let ghToken = '';
+let ghRepo = GH_DEFAULT_REPO;
+let ghPath = GH_DEFAULT_PATH;
+let ghSha = null;
+let ghState = {};       // sid -> {check1, check2, memo}
+let ghGlobalMemo = '';
+let ghLastPosition = null;   // sid of the single bookmarked "last position" sentence, or null
+let ghSaveTimer = null;
+
+function ghLoadSettingsFromLocalStorage() {
+  try {
+    const raw = localStorage.getItem(GH_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      ghToken = parsed.token || '';
+      ghRepo = parsed.repo || GH_DEFAULT_REPO;
+    }
+  } catch (e) { /* ignore corrupt local settings */ }
+  ghPath = GH_DEFAULT_PATH;
+}
+
+function ghPersistSettingsToLocalStorage() {
+  try {
+    localStorage.setItem(GH_STORAGE_KEY, JSON.stringify({ token: ghToken, repo: ghRepo }));
+  } catch (e) { /* storage unavailable */ }
+}
+
+function ghSetStatus(text, isError) {
+  const el = document.getElementById('gh-status');
+  if (!el) return;
+  el.textContent = text;
+  el.style.color = isError ? '#B23A3A' : '#6B6459';
+}
+
+function ghToggleSettings() {
+  const body = document.getElementById('gh-body');
+  if (body) body.classList.toggle('collapsed');
+}
+
+function ghSaveSettingsAndSync() {
+  ghToken = document.getElementById('gh-token-input').value.trim();
+  ghRepo = document.getElementById('gh-repo-input').value.trim() || GH_DEFAULT_REPO;
+  ghPath = document.getElementById('gh-path-input').value.trim() || GH_DEFAULT_PATH;
+  ghPersistSettingsToLocalStorage();
+  ghFetchState();
+}
+
+function ghUtf8ToB64(str) {
+  return btoa(unescape(encodeURIComponent(str)));
+}
+function ghB64ToUtf8(b64) {
+  return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+}
+
+async function ghFetchState() {
+  if (!ghToken) { ghSetStatus('未接続（トークン未入力）', false); return; }
+  ghSetStatus('読み込み中…', false);
+  try {
+    const url = 'https://api.github.com/repos/' + ghRepo + '/contents/' + ghPath;
+    const res = await fetch(url, {
+      headers: {
+        'Authorization': 'token ' + ghToken,
+        'Accept': 'application/vnd.github+json'
+      }
+    });
+    if (res.status === 404) {
+      ghState = {};
+      ghGlobalMemo = '';
+      ghLastPosition = null;
+      ghSha = null;
+      ghSetStatus('接続済み（新規ファイル、まだ保存なし）', false);
+      ghApplyStateToUI();
+      return;
+    }
+    if (res.status === 401) {
+      ghSetStatus('トークンが無効です', true);
+      return;
+    }
+    if (!res.ok) {
+      ghSetStatus('読み込み失敗（' + res.status + '）', true);
+      return;
+    }
+    const data = await res.json();
+    ghSha = data.sha;
+    const decoded = ghB64ToUtf8(data.content);
+    const parsed = JSON.parse(decoded);
+    ghState = parsed.sentences || {};
+    ghGlobalMemo = parsed.globalMemo || '';
+    ghLastPosition = parsed.lastPosition || null;
+    ghApplyStateToUI();
+    ghSetStatus('同期済み', false);
+  } catch (e) {
+    ghSetStatus('読み込みエラー（通信を確認してください）', true);
+  }
+}
+
+function ghApplyStateToUI() {
+  document.querySelectorAll('.sentence-block[data-sid]').forEach(function (card) {
+    const sid = card.getAttribute('data-sid');
+    const s = ghState[sid] || {};
+    const c1 = card.querySelector('.chk-btn[data-key="check1"]');
+    const c2 = card.querySelector('.chk-btn[data-key="check2"]');
+    const memoEl = card.querySelector('.sent-memo');
+    if (c1) c1.classList.toggle('active', !!s.check1);
+    if (c2) c2.classList.toggle('active', !!s.check2);
+    if (memoEl) memoEl.value = s.memo || '';
+  });
+  const gm = document.getElementById('memo-area');
+  if (gm) gm.value = ghGlobalMemo;
+  applyBookmarkUI();
+}
+
+function applyBookmarkUI() {
+  document.querySelectorAll('.sentence-block[data-sid]').forEach(function (card) {
+    const sid = card.getAttribute('data-sid');
+    card.classList.toggle('is-bookmarked', sid === ghLastPosition);
+  });
+  document.querySelectorAll('.bm-btn[data-sid]').forEach(function (btn) {
+    const sid = btn.getAttribute('data-sid');
+    btn.classList.toggle('active', sid === ghLastPosition);
+  });
+  const jumpBtn = document.getElementById('jump-last-position');
+  if (jumpBtn) {
+    if (ghLastPosition) {
+      jumpBtn.disabled = false;
+      jumpBtn.textContent = '📍 前回の続きへ';
+    } else {
+      jumpBtn.disabled = true;
+      jumpBtn.textContent = '📍 しおり未設定';
+    }
+  }
+}
+
+function toggleBookmark(sid) {
+  ghLastPosition = (ghLastPosition === sid) ? null : sid;
+  applyBookmarkUI();
+  ghQueueSave();
+}
+
+function jumpToLastPosition() {
+  if (!ghLastPosition) return;
+  const card = document.querySelector('.sentence-block[data-sid="' + ghLastPosition + '"]');
+  if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function ghQueueSave() {
+  ghSetStatus('保存待ち…', false);
+  clearTimeout(ghSaveTimer);
+  ghSaveTimer = setTimeout(ghSaveState, 900);
+}
+
+async function ghSaveState() {
+  if (!ghToken) { ghSetStatus('未接続（トークン未入力）', true); return; }
+  ghSetStatus('保存中…', false);
+  try {
+    const payload = { sentences: ghState, globalMemo: ghGlobalMemo, lastPosition: ghLastPosition };
+    const content = ghUtf8ToB64(JSON.stringify(payload, null, 2));
+    const url = 'https://api.github.com/repos/' + ghRepo + '/contents/' + ghPath;
+    const body = { message: 'update review state', content: content };
+    if (ghSha) body.sha = ghSha;
+    const res = await fetch(url, {
+      method: 'PUT',
+      headers: {
+        'Authorization': 'token ' + ghToken,
+        'Accept': 'application/vnd.github+json'
+      },
+      body: JSON.stringify(body)
+    });
+    if (res.status === 409) {
+      await ghFetchState();
+      ghSetStatus('他の端末の変更と競合したため再読込しました', true);
+      return;
+    }
+    if (!res.ok) {
+      ghSetStatus('保存失敗（' + res.status + '）', true);
+      return;
+    }
+    const data = await res.json();
+    ghSha = data.content.sha;
+    ghSetStatus('同期済み', false);
+  } catch (e) {
+    ghSetStatus('保存エラー（通信を確認してください）', true);
+  }
+}
+
+function toggleCheck(sid, key) {
+  if (!ghState[sid]) ghState[sid] = {};
+  ghState[sid][key] = !ghState[sid][key];
+  const card = document.querySelector('.sentence-block[data-sid="' + sid + '"]');
+  if (card) {
+    const btn = card.querySelector('.chk-btn[data-key="' + key + '"]');
+    if (btn) btn.classList.toggle('active', !!ghState[sid][key]);
+  }
+  ghQueueSave();
+}
+
+function updateSentMemo(sid, value) {
+  if (!ghState[sid]) ghState[sid] = {};
+  ghState[sid].memo = value;
+  ghQueueSave();
+}
+
+function updateGlobalMemo(value) {
+  ghGlobalMemo = value;
+  ghQueueSave();
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  ghLoadSettingsFromLocalStorage();
+  document.getElementById('gh-token-input').value = ghToken;
+  document.getElementById('gh-repo-input').value = ghRepo;
+  document.getElementById('gh-path-input').value = ghPath;
+  if (ghToken) {
+    ghFetchState();
+    document.getElementById('gh-body').classList.add('collapsed');
+  } else {
+    ghSetStatus('未接続（トークンを入力してください）', false);
+  }
+  const gm = document.getElementById('memo-area');
+  if (gm) gm.addEventListener('input', function () { updateGlobalMemo(gm.value); });
+  applyBookmarkUI();
+});
+</script>
+</body>
+</html>
