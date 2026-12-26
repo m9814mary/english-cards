@@ -11,7 +11,8 @@
       "memo": "attach A to B：AをBに「くっつける、取り付ける」\n• fix A to B：AをBに「動かないように固定する」\n元の文①：I used strong tape to attach a small mirror to the wall.\nアメリカ英語では attach がより普通です。\ndecided to start：短くて自然\n• decided that I would start：正しいが、少し長くてかたい\nI decided to start jogging every morning."
     },
     "block01-3": {
-      "check1": true
+      "check1": true,
+      "memo": "My laptop has been repaired：「パソコンが修理された」。主役はパソコンで、今は使える状態だと伝わる\n• I got my laptop fixed：「（私が）パソコンを直してもらった」。主役は私"
     }
   },
   "globalMemo": "",
