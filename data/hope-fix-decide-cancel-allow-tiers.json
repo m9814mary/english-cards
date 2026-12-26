@@ -5,6 +5,9 @@
     },
     "block01-1": {
       "memo": "this weekend / on weekends\n• this weekend：今週末だけ\n• on weekends：毎週末（いつも）\nmy appointment for tomorrow：「明日の予約」とはっきり伝わる\nI have to cancel my dentist appointment for tomorrow."
+    },
+    "block01-2": {
+      "check1": true
     }
   },
   "globalMemo": "",
