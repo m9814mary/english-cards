@@ -20,6 +20,9 @@
     "tier2a-0": {
       "check1": true,
       "memo": "どちらも「日程を決める」です。set a date はどこでも普通に使われ、fix a date はイギリス英語に多い言い方です。\n元の文①：The manager is scheduled to set a date for the next meeting.\nis scheduled to：「〜する予定になっている」。日程が正式に決まっている感じ\n• will：「〜します」。これからのことをシンプルに言う\n元の文①：The manager is scheduled to set a date for the next meeting."
+    },
+    "tier2a-1": {
+      "memo": "decided to postpone the merger：合併を「延期する」と決めた。後でする予定\n• decided against the merger：合併を「しない」と決めた\n\n元の文①：the board of directors decided to postpone the merger."
     }
   },
   "globalMemo": "",
