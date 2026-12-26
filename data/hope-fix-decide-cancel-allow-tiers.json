@@ -26,6 +26,9 @@
     },
     "tier2b-0": {
       "memo": "negate：効果を「無効にする、打ち消す」。かたい言葉で、書き言葉向き\n元の文①：The additional shipping fee negated the discount on the product."
+    },
+    "tier2b-1": {
+      "memo": "take 〜 into account：「〜を考慮に入れる」。判断するときに、頭に入れておく\n• allow for 〜：「〜を見込んでおく」。時間やお金などに余裕を持たせておく\n\n元の文①：The schedule should take into account the possibility of unexpected delays."
     }
   },
   "globalMemo": "",
