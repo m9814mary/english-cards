@@ -7,7 +7,8 @@
       "memo": "this weekend / on weekends\n• this weekend：今週末だけ\n• on weekends：毎週末（いつも）\nmy appointment for tomorrow：「明日の予約」とはっきり伝わる\nI have to cancel my dentist appointment for tomorrow."
     },
     "block01-2": {
-      "check1": true
+      "check1": true,
+      "memo": "attach A to B：AをBに「くっつける、取り付ける」\n• fix A to B：AをBに「動かないように固定する」\n\n元の文①：I used strong tape to attach a small mirror to the wall."
     }
   },
   "globalMemo": "",
