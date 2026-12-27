@@ -15,7 +15,8 @@
       "memo": "This handmade bag wasn't as expensive as I expected.\n和訳が「高くなかった」なので、過去形の wasn't が合います。is not も文法的には正しいですが、「思っていたほど高くない」という今の話になります。"
     },
     "block01-5": {
-      "check1": true
+      "check1": true,
+      "memo": "This diamond ring was incredibly expensive.（信じられないほど高かった\n"
     }
   },
   "globalMemo": "",
