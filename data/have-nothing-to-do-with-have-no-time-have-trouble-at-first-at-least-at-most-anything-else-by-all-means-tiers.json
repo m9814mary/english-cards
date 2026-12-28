@@ -2,6 +2,9 @@
   "sentences": {
     "block01-0": {
       "memo": "struggle with + 名詞：〜に苦労する（「苦戦する」感じ）\n• have trouble + 動詞ing：〜するのに手こずる\nI always struggle with the paperwork for new apartments."
+    },
+    "block01-1": {
+      "check1": true
     }
   },
   "globalMemo": "",
