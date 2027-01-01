@@ -17,6 +17,9 @@
     },
     "tier2a-1": {
       "memo": "loosen stiff muscles \nstiff：かたくて動かしにくい、凝った\nThe gym offers sessions to loosen stiff muscles after a workout.\n和訳：そのジムでは、トレーニング後の凝った筋肉をほぐすセッションを行っています。"
+    },
+    "tier2b-0": {
+      "memo": "The doctor advised the patient to take a full week off.\n和訳：医師は、その患者に丸1週間しっかり休むよう勧めた。\n"
     }
   },
   "globalMemo": "",
