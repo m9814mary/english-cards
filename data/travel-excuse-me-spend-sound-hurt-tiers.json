@@ -23,6 +23,9 @@
     },
     "tier2a-1": {
       "memo": "This scandal could reduce the candidate's chances of winning.\n和訳：この不祥事で、その候補者の当選の可能性が下がるかもしれません。\nreduce：「減らす、下げる」。可能性の大きさが小さくなることを、客観的に言います。\n• hurt：ここでは「傷つける」から広がって「悪い影響を与える」という意味です。ニュースや会話でよく使います。"
+    },
+    "tier2b-0": {
+      "memo": "The company plans to reimburse all travel expenses incurred for that business trip.\n和訳：会社は、その出張にかかる旅費をすべて払い戻す予定だ。\n"
     }
   },
   "globalMemo": "",
