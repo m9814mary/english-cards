@@ -2,6 +2,9 @@
   "sentences": {
     "block01-0": {
       "memo": " I have a business trip to Osaka next week.\n和訳：来週、仕事で大阪へ出張する予定だ\nhave a business trip：business（仕事の）+ trip（旅行）→「出張がある」。予定表に入っている、決まった予定に聞こえます"
+    },
+    "block01-1": {
+      "memo": "This new schedule seems tough to me.\n和訳：この新しいスケジュールは、私にはきつそうに思える。\n"
     }
   },
   "globalMemo": "",
